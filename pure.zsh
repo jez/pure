@@ -31,8 +31,12 @@ prompt_pure_human_time() {
 }
 
 # check if untracked files
+# `git status` can use core.untrackedCache, which `git ls-files -o` can't, so
+# in a large tree it's many times faster. The caller only gets here once
+# `git diff HEAD` is clean (which covers deleted files), so any output means
+# untracked files.
 prompt_pure_any_untracked() {
-  return $(git ls-files -o -d --exclude-standard | sed q | wc -l)
+  [[ -z "$(git status --porcelain --untracked-files=normal --ignore-submodules 2>/dev/null)" ]]
 }
 
 # fastest possible way to check if repo is dirty
