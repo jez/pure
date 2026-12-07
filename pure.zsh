@@ -36,16 +36,16 @@ prompt_pure_human_time() {
 # `git diff HEAD` is clean (which covers deleted files), so any output means
 # untracked files.
 prompt_pure_any_untracked() {
-  [[ -z "$(git status --porcelain --untracked-files=normal --ignore-submodules 2>/dev/null)" ]]
+  [[ -z "$(command git status --porcelain --untracked-files=normal --ignore-submodules 2>/dev/null)" ]]
 }
 
 # fastest possible way to check if repo is dirty
 prompt_pure_git_dirty() {
   # check if we're in a git repo
-  git rev-parse --is-inside-work-tree &>/dev/null || return
+  command git rev-parse --is-inside-work-tree &>/dev/null || return
 
   if [ -n "$PROMPT_PURE_SKIP_DIRTY_CHECK" ] || {
-  git diff --quiet $PROMPT_PURE_NO_SUBMODULES HEAD 2> /dev/null && \
+  command git diff --quiet $PROMPT_PURE_NO_SUBMODULES HEAD 2> /dev/null && \
     prompt_pure_any_untracked
   }; then
     # green. because %F{green} wouldn't work
@@ -58,7 +58,7 @@ prompt_pure_git_dirty() {
 
 prompt_pure_git_branch() {
   # grab the current branch and put parentheses around it
-  local branch="$(git branch 2> /dev/null | grep -e "^*" | cut -c 3-)"
+  local branch="$(command git branch 2> /dev/null | grep -e "^*" | cut -c 3-)"
 
   # if there's a branch, wrap it in the correct color and print it
   if [ -n "$branch" ]; then
